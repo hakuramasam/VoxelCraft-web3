@@ -1,1 +1,99 @@
 @import "tailwindcss";
+
+:root {
+  --bg-dark: #0a0a0f;
+  --bg-card: #12121a;
+  --primary: #00ff88;
+  --secondary: #6c5ce7;
+  --text-primary: #ffffff;
+  --text-secondary: #8a8a9a;
+  --border: #2a2a3a;
+  --error: #ff4757;
+  --success: #00ff88;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+body {
+  min-height: 100vh;
+  background: 
+    radial-gradient(ellipse at top, rgba(108, 92, 231, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at bottom, rgba(0, 255, 136, 0.1) 0%, transparent 50%),
+    var(--bg-dark);
+}
+
+@layer utilities {
+  .glow {
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+  }
+  
+  .glow-purple {
+    box-shadow: 0 0 20px rgba(108, 92, 231, 0.4);
+  }
+  
+  .card-bg {
+    background: linear-gradient(135deg, rgba(18, 18, 26, 0.9) 0%, rgba(18, 18, 26, 0.7) 100%);
+    backdrop-filter: blur(10px);
+  }
+  
+  .scanlines {
+    position: relative;
+  }
+  
+  .scanlines::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.1) 2px,
+      rgba(0, 0, 0, 0.1) 4px
+    );
+    pointer-events: none;
+  }
+}
+
+input,
+button {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+button {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
