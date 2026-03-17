@@ -20,8 +20,14 @@ export default function ServerBrowser({ onJoinServer, onCreateServer, userAddres
     if (!isLoaded) return
     const fetchBalances = async () => {
       const balances: Record<string, bigint> = {}
+      const userAddr = localStorage.getItem('voxelcraft_user_address') || ''
       for (const server of servers) {
-        balances[server.id] = BigInt(Math.floor(Math.random() * 1000000) + 1)
+        // Give tokens to server owner, plus random balances for demo
+        if (server.owner.toLowerCase() === userAddr.toLowerCase()) {
+          balances[server.id] = BigInt(1000000) // Owner has all tokens
+        } else {
+          balances[server.id] = BigInt(Math.floor(Math.random() * 1000000) + 1)
+        }
       }
       setServerBalances(balances)
     }

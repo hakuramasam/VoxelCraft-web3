@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useAccount } from 'wagmi'
 import { useServers, Server } from '@/hooks/useWeb3'
 
@@ -17,6 +17,12 @@ export default function CreateServerModal({ onClose, onCreated }: CreateServerMo
   const [tokenSymbol, setTokenSymbol] = useState('')
   const [isDeploying, setIsDeploying] = useState(false)
   const [step, setStep] = useState<'form' | 'deploying' | 'success'>('form')
+
+  useEffect(() => {
+    if (address && typeof window !== 'undefined') {
+      localStorage.setItem('voxelcraft_user_address', address)
+    }
+  }, [address])
 
   const handleDeploy = async () => {
     if (!serverName || !tokenName || !tokenSymbol || !address) return

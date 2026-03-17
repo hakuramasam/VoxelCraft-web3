@@ -225,6 +225,10 @@ function Scene({ blocks, setBlocks }: { blocks: Map<string, number>; setBlocks: 
   const [selectedBlock, setSelectedBlock] = useState(BLOCK_TYPES.GRASS)
 
   useEffect(() => {
+    const handleContextMenu = (e: MouseEvent) => {
+      e.preventDefault()
+    }
+
     const handleClick = (e: MouseEvent) => {
       if (e.button === 0) {
         raycaster.setFromCamera(new THREE.Vector2(0, 0), camera)
@@ -279,10 +283,12 @@ function Scene({ blocks, setBlocks }: { blocks: Map<string, number>; setBlocks: 
 
     document.addEventListener('mousedown', handleClick)
     document.addEventListener('keydown', handleKeyDown)
+    document.addEventListener('contextmenu', handleContextMenu)
 
     return () => {
       document.removeEventListener('mousedown', handleClick)
       document.removeEventListener('keydown', handleKeyDown)
+      document.removeEventListener('contextmenu', handleContextMenu)
     }
   }, [camera, raycaster, scene, blocks, selectedBlock, setBlocks])
 
